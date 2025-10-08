@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${game.title} + ' - Game Market'">Game Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/game-detail.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Логотип -->
+                <div class="logo">
+                    <a href="/">
+                        <img src="/images/logo.png" alt="Game Market" class="logo-img">
+                    </a>
+                </div>
+                
+                <!-- Поиск -->
+                <div class="search-container">
+                    <form th:action="@{/search}" method="get" class="search-form">
+                        <input type="text" name="query" placeholder="Поиск игр..." class="search-input">
+                        <button type="submit" class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Профиль -->
+                <div class="user-actions">
+                    <button class="profile-btn" title="Профиль">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="/" class="breadcrumb-link">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" th:text="${game.title}">Название игры</span>
+        </div>
+    </nav>
+
+    <!-- Game Detail Section -->
+    <main class="game-detail">
+        <div class="container">
+            <div class="game-detail-content">
+                <!-- Game Image -->
+                <div class="game-image-section">
+                    <div class="game-image-container">
+                        <img th:src="${game.imageUrl}" th:alt="${game.title}" class="game-image" 
+                             th:onerror="this.src='/images/placeholder-game.jpg'"
+                             loading="eager" decoding="async">
+                    </div>
+                </div>
+
+                <!-- Game Info -->
+                <div class="game-info-section">
+                    <div class="game-header">
+                        <h1 class="game-title" th:text="${game.title}">Название игры</h1>
+                    </div>
+
+                    <!-- Game Details -->
+                    <div class="game-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Дата выхода:</span>
+                            <span class="detail-value" th:text="${#temporals.format(game.releaseDate, 'dd.MM.yyyy')}">01.01.2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Разработчик:</span>
+                            <span class="detail-value" th:text="${game.developer.name}">Разработчик</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Страна активации:</span>
+                            <span class="detail-value" th:text="${game.country.name}">Россия</span>
+                        </div>
+                    </div>
+
+                    <div class="game-description">
+                        <h3>Описание</h3>
+                        <p th:text="${game.description}">Описание игры будет здесь...</p>
+                    </div>
+
+                    <!-- System Requirements -->
+                    <div class="system-requirements" th:if="${game.systemRequirements != null}">
+                        <h3>Системные требования</h3>
+                        <div class="requirements-grid">
+                            <div class="requirement-item">
+                                <span class="requirement-label">ОС:</span>
+                                <span class="requirement-value" th:text="${game.systemRequirements.operatingSystem}">Windows 10</span>
+                            </div>
+                            <div class="requirement-item">
+                                <span class="requirement-label">Процессор:</span>
+                                <span class="requirement-value" th:text="${game.systemRequirements.processor}">Intel Core i5</span>
+                            </div>
+                            <div class="requirement-item">
+                                <span class="requirement-label">Память:</span>
+                                <span class="requirement-value" th:text="${game.systemRequirements.memory} + ' GB'">8 GB</span>
+                            </div>
+                            <div class="requirement-item">
+                                <span class="requirement-label">Видеокарта:</span>
+                                <span class="requirement-value" th:text="${game.systemRequirements.graphics}">NVIDIA GTX 1060</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchase Section -->
+                <div class="purchase-section">
+                    <div class="price-container">
+                        <span class="game-price" th:text="${#numbers.formatDecimal(game.price, 0, 'COMMA', 2, 'POINT')} + ' ₽'">999 ₽</span>
+                    </div>
+                    
+                    <div class="purchase-actions">
+                        <button class="btn btn-primary btn-large buy-btn" th:data-game-id="${game.id}">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Купить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Game Market</h4>
+                    <p>Лучший магазин цифровых игр с мгновенной активацией и гарантией качества.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Категории</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Экшн</a></li>
+                        <li><a href="#">RPG</a></li>
+                        <li><a href="#">Стратегии</a></li>
+                        <li><a href="#">Симуляторы</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Возврат</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <p>📧 info@gamemarket.ru</p>
+                        <p>📞 +7 (800) 123-45-67</p>
+                        <p>📍 Москва, ул. Примерная, 123</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Game Market. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+    <script src="/js/game-detail.js"></script>
+    
+    <script>
+        
+        // Функция показа уведомлений
+        function showNotification(message, type) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-weight: 500;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Анимация появления
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Удаляем уведомление через 3 секунды
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+    </script>
+</body>
+</html>

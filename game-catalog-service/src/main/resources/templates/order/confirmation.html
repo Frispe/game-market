@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ оформлен - Game Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/order.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Логотип -->
+                <div class="logo">
+                    <a href="/">
+                        <img src="/images/logo.png" alt="Game Market" class="logo-img">
+                    </a>
+                </div>
+                
+                <!-- Поиск -->
+                <div class="search-container">
+                    <form th:action="@{/search}" method="get" class="search-form">
+                        <input type="text" name="query" placeholder="Поиск игр..." class="search-input">
+                        <button type="submit" class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Профиль -->
+                <div class="user-actions">
+                    <button class="profile-btn" title="Профиль">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    
+                    <button class="logout-btn" title="Выйти">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16,17 21,12 16,7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="confirmation-container">
+                <!-- Заголовок -->
+                <div class="confirmation-header">
+                    <div class="success-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="confirmation-title">Заказ успешно оформлен!</h1>
+                    <p class="confirmation-subtitle">Спасибо за покупку. Мы свяжемся с вами в ближайшее время.</p>
+                </div>
+
+                <!-- Информация о заказе -->
+                <div class="order-summary">
+                    <h2 class="section-title">Детали заказа</h2>
+                    <div class="summary-card">
+                        <div class="summary-item">
+                            <span class="summary-label">Email:</span>
+                            <span class="summary-value" th:text="${orderRequest.email}">user@example.com</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Способ оплаты:</span>
+                            <span class="summary-value" th:text="${orderRequest.paymentMethod}">Банковская карта</span>
+                        </div>
+                        <div class="summary-item" th:if="${orderRequest.notes != null and !orderRequest.notes.isEmpty()}">
+                            <span class="summary-label">Заметки:</span>
+                            <span class="summary-value" th:text="${orderRequest.notes}">Дополнительные заметки</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Действия -->
+                <div class="confirmation-actions">
+                    <a href="/" class="btn btn-primary btn-large">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        </svg>
+                        Вернуться на главную
+                    </a>
+                    <button class="btn btn-secondary" onclick="showContactModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        Связаться с нами
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="/images/logo.png" alt="Game Market" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Ваш надежный партнер в мире игр. Качественные игры по доступным ценам.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/about">О нас</a></li>
+                        <li><a href="/contact">Контакты</a></li>
+                        <li><a href="/support">Поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="footer-contact">
+                        <p>📧 support@gamemarket.ru</p>
+                        <p>📞 +7 (800) 123-45-67</p>
+                        <p>🕒 Пн-Пт: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Game Market. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Связь с нами</h3>
+                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>support@gamemarket.ru</p>
+                            <small>Ответим в течение 24 часов</small>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Телефон</h4>
+                            <p>+7 (800) 123-45-67</p>
+                            <small>Пн-Пт: 9:00 - 18:00</small>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h4>Онлайн чат</h4>
+                            <p>Доступен 24/7</p>
+                            <small>Быстрая помощь</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-message">
+                    <p><strong>Мы свяжемся с вами по указанному email</strong> для подтверждения заказа и предоставления дальнейших инструкций.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeContactModal()">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+    <script src="/js/order.js"></script>
+</body>
+</html>
